@@ -83,6 +83,13 @@ Nested objects and arrays are wrapped in their own proxies when they are first r
 This is why reading `cart.items[0].quantity` and reading `cart.items.length` produce two independent subscriptions: they are two different nodes.
 :::
 
+### Track the whole store
+
+An effect with `() => cart` as its compute function reads no properties, so it misses changes to the cart.
+To [save the whole cart to local storage](/guides/custom-primitives#sync-with-something-outside-solid), use `() => JSON.stringify(deep(cart))` instead.
+[`deep`](/reference/solid-js/advanced/store-advanced/deep) tracks every level of the store, so changing either a quantity or the coupon triggers a save.
+Use `deep(cart.items)` to track the items without reacting to coupon changes.
+
 ## Update with a draft
 
 The setter receives a draft.
